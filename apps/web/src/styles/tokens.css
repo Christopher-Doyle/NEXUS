@@ -1,15 +1,169 @@
-/* Theme roots. Part 2 replaces these with OKLCH design tokens. */
+/*
+ * NEXUS design tokens. See docs/adr/0003-design-system.md.
+ *
+ * Colour is defined in OKLCH. Neutral surfaces are stepped by lightness on one
+ * cool hue: in dark mode a raised surface is lighter, never shadowed. Status
+ * colours share one lightness per theme so no state shouts louder than another;
+ * hue and icon carry the meaning. Contrast pairs were checked numerically
+ * against WCAG 2.2 AA (text 4.5:1, control boundaries 3:1).
+ */
+
 :root {
-  font-family:
-    Inter,
-    Segoe UI,
-    Arial,
-    sans-serif;
-  color: #eaf0f7;
-  background: #101827;
-  font-synthesis: none;
+  color-scheme: dark;
+
+  /* Neutral surfaces: lightness steps of ~0.04 on hue 255. */
+  --canvas: oklch(0.165 0.012 255);
+  --surface-1: oklch(0.205 0.013 255);
+  --surface-2: oklch(0.245 0.014 255);
+  --surface-3: oklch(0.29 0.015 255);
+
+  --text: oklch(0.955 0.006 255);
+  --text-muted: oklch(0.78 0.014 255);
+  --text-subtle: oklch(0.7 0.014 255);
+
+  /* Decorative edges use alpha so they sit correctly on any surface step. */
+  --border: oklch(0.95 0.02 255 / 0.12);
+  --border-strong: oklch(0.95 0.02 255 / 0.2);
+  /* Form-control boundaries must reach 3:1 (WCAG 1.4.11). */
+  --border-control: oklch(0.95 0.02 255 / 0.4);
+
+  /* Beacon: the one accent. Primary actions, focus, selection, live activity. */
+  --accent: oklch(0.8 0.125 205);
+  --accent-strong: oklch(0.86 0.11 205);
+  --on-accent: oklch(0.2 0.04 220);
+  --accent-soft: oklch(0.8 0.125 205 / 0.14);
+  --accent-edge: oklch(0.8 0.125 205 / 0.45);
+
+  /* Task states, all at L 0.80 in dark mode. */
+  --status-queued: oklch(0.8 0.06 290);
+  --status-running: oklch(0.8 0.1 255);
+  --status-approval: oklch(0.8 0.13 75);
+  --status-completed: oklch(0.8 0.13 155);
+  --status-failed: oklch(0.8 0.11 25);
+  --status-cancelled: oklch(0.8 0.012 255);
+  --status-tint: 0.14;
+
+  --danger: var(--status-failed);
+  --on-danger: oklch(0.2 0.05 25);
+  --warning: var(--status-approval);
+  --on-warning: oklch(0.22 0.05 75);
+  --success: var(--status-completed);
+
+  --canvas-dot: oklch(0.95 0.02 255 / 0.07);
+  --scrim: oklch(0.1 0.01 255 / 0.62);
+  --shadow-overlay: 0 24px 48px -12px oklch(0.05 0.01 255 / 0.6);
+  --shadow-raised: none;
+
+  /* Type: one sans for reading, one mono for identifiers and figures. */
+  --font-sans:
+    'IBM Plex Sans Variable', 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  /* Scale ratio ~1.2 from a 15px body. Line heights tighten as size grows. */
+  --text-display: 1.875rem;
+  --leading-display: 1.15;
+  --text-title: 1.375rem;
+  --leading-title: 1.25;
+  --text-heading: 1.0625rem;
+  --leading-heading: 1.35;
+  --text-body: 0.9375rem;
+  --leading-body: 1.55;
+  --text-small: 0.8125rem;
+  --leading-small: 1.45;
+  --text-caption: 0.75rem;
+  --leading-caption: 1.4;
+
+  --weight-regular: 420;
+  --weight-medium: 520;
+  --weight-semibold: 600;
+
+  /* Icon stroke follows the weight of adjacent text (lucide default is 2). */
+  --icon-stroke-regular: 1.75;
+  --icon-stroke-semibold: 2.1;
+
+  /* Spacing: 4px base. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /*
+   * Concentric radii: an element nested inside a padded container uses
+   * radius(outer) - padding, floored at --radius-min.
+   */
+  --radius-min: 3px;
+  --radius-panel: 14px;
+  --pad-panel: var(--space-5);
+  --radius-card: 10px;
+  --pad-card: var(--space-4);
+  --radius-control: 8px;
+  --pad-group: var(--space-1);
+  --radius-in-group: max(var(--radius-min), calc(var(--radius-control) + 2px - var(--pad-group)));
+  --radius-pill: 999px;
+
+  --target-min: 44px;
+  --sidebar-wide: 15rem;
+  --sidebar-narrow: 4.5rem;
+  --topbar-height: 3.75rem;
+  --content-max: 76rem;
+
+  --duration-fast: 120ms;
+  --duration: 180ms;
+  --duration-slow: 260ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-html[data-theme='light'] {
-  color: #202d3d;
-  background: #f3f6fa;
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --canvas: oklch(0.965 0.005 255);
+  --surface-1: oklch(0.995 0.002 255);
+  --surface-2: oklch(0.955 0.006 255);
+  --surface-3: oklch(0.925 0.008 255);
+
+  --text: oklch(0.235 0.02 255);
+  --text-muted: oklch(0.44 0.02 255);
+  --text-subtle: oklch(0.5 0.018 255);
+
+  --border: oklch(0.25 0.03 255 / 0.12);
+  --border-strong: oklch(0.25 0.03 255 / 0.22);
+  --border-control: oklch(0.25 0.03 255 / 0.56);
+
+  --accent: oklch(0.49 0.11 215);
+  --accent-strong: oklch(0.43 0.1 215);
+  --on-accent: oklch(0.99 0.005 215);
+  --accent-soft: oklch(0.49 0.11 215 / 0.1);
+  --accent-edge: oklch(0.49 0.11 215 / 0.45);
+
+  /* Task states, all at L 0.50 in light mode. */
+  --status-queued: oklch(0.5 0.09 290);
+  --status-running: oklch(0.5 0.13 255);
+  --status-approval: oklch(0.5 0.1 65);
+  --status-completed: oklch(0.5 0.11 155);
+  --status-failed: oklch(0.5 0.15 25);
+  --status-cancelled: oklch(0.5 0.015 255);
+  --status-tint: 0.1;
+
+  --on-danger: oklch(0.99 0.005 25);
+  --on-warning: oklch(0.99 0.005 65);
+
+  --canvas-dot: oklch(0.25 0.03 255 / 0.09);
+  --scrim: oklch(0.2 0.02 255 / 0.4);
+  --shadow-overlay: 0 24px 48px -16px oklch(0.25 0.03 255 / 0.28);
+  /* In light mode a faint shadow helps separate white cards from the canvas. */
+  --shadow-raised: 0 1px 2px oklch(0.25 0.03 255 / 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration: 0ms;
+    --duration-slow: 0ms;
+  }
 }
