@@ -2,6 +2,24 @@
 
 This file tracks development checkpoints and versioned releases.
 
+## Unreleased
+
+### Changed
+
+- Backend version is defined once in `app/__init__.py` (read by Hatch and
+  reported by `/health`, `/ready` and OpenAPI); the web package is 1.0.0 and a
+  test keeps the two in step.
+- ADR 0002 accepts synchronous planning for v1 and records a background
+  planning job as future work.
+
+### Removed
+
+- The temporary `picomatch` GHSA-fc5q-39xc-vjpf audit exception, after
+  `npm audit` stopped reporting the advisory. The audit policy now fails on any
+  high or critical finding. The script also runs on Windows.
+- The one-shot `Publish NEXUS v1.0.0` workflow and its `contents: write`
+  permission, now that the release is published.
+
 ## 1.0.0 — 2026-11-18
 
 - Initial local-only, single-user release; baseline requirements NX-F01–NX-F07 and NX-N01–NX-N03 are implemented and verified. NEXUS is an approval-gated workflow console, not an unrestricted computer agent.

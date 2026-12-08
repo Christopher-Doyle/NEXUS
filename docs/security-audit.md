@@ -15,9 +15,13 @@ code, backend tests, process-kill tests and browser suite at this checkpoint.
 | Medium | App-owned report directories are checked before writes, but another process running as the same OS user could redirect a directory between validation and file creation. | Mitigated on POSIX by no-follow, directory-relative exclusive creation and identity checks. Windows still has a checked-path fallback. A hostile same-user process can move directories or alter local data; full resistance requires process isolation. |
 | Medium | Task evidence and model planning data live in local SQLite. Manual or age-based deletion removes logical records and owned files, but SQLite WAL pages, backups and filesystem snapshots are not securely erased. | Open. An opt-in 30/90/365 day policy now prunes terminal tasks in bounded batches. Add an operator-controlled compaction/backup policy before claiming secure erasure. |
 | Low | Mutation and planning rate limits are in process and reset on restart. | Open. Suitable only as a local resource guard; a remote deployment would need durable limits. Mutating request bodies are now capped at 512 KiB, including streamed bodies. |
-| High in development tooling | `picomatch@4.0.7` in Vite/Vitest and their transitive packages is affected by [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf), a ReDoS issue in repeated extglob patterns. | Owner-approved 30-day exception, strictly scoped to trusted local development tooling until end of 2026-12-18 UTC. The full audit still runs; CI rejects every other high/critical issue. Production audit remains mandatory. Not patched. |
+| High in development tooling | `picomatch@4.0.7` in Vite/Vitest and their transitive packages was reported as affected by [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf), a ReDoS issue in repeated extglob patterns. | Closed 2026-12-08. `npm audit` no longer reports the advisory for the locked tree, so the temporary exception was removed and the audit policy now fails on any high/critical finding. |
 
-### Temporary dependency exception — owner-approved 2026-11-18
+### Temporary dependency exception — owner-approved 2026-11-18, removed 2026-12-08
+
+> **Removed.** On 2026-12-08 `npm audit` reported zero vulnerabilities for
+> the locked tree, so the exception below was deleted from the audit script.
+> The text is kept as a historical record.
 
 The owner accepted a narrowly scoped, **temporary** exception for
 [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)

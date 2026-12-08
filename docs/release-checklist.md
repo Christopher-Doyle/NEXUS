@@ -23,7 +23,8 @@ is claimed if that automation does not finish successfully.
       production build, dependency audit policy and isolated browser suite
       passed at `03bfced4` (all three CI jobs). The owner-approved exception
       is *only* for development-tool picomatch advisory GHSA-fc5q-39xc-vjpf,
-      expires end of 2026-12-18 UTC; full audit output is retained and a
+      expires end of 2026-12-18 UTC (removed early on 2026-12-08 when npm
+      audit stopped reporting it); full audit output is retained and a
       separate production audit must pass. Final release publication is
       additionally gated on CI success for the release candidate itself.
 - [x] Installed-model Ollama plan and execution pass with the local

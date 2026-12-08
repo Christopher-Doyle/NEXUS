@@ -11,6 +11,7 @@ from pydantic import BaseModel
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
+from app import __version__
 from app.config import get_settings
 from app.db import engine, get_db
 from app.models import WorkerHeartbeat, utc_now
@@ -22,7 +23,7 @@ from app.rate_limit import RateLimiter
 from app.recovery import router as recovery_router
 from app.tasks import router as tasks_router
 
-app = FastAPI(title="NEXUS API", version="0.1.0")
+app = FastAPI(title="NEXUS API", version=__version__)
 app.include_router(tasks_router)
 app.include_router(operations_router)
 app.include_router(preferences_router)
@@ -100,14 +101,14 @@ class Health(BaseModel):
 
 @app.get("/health", response_model=Health)
 def health() -> Health:
-    return Health(status="ok", version="0.1.0")
+    return Health(status="ok", version=__version__)
 
 
 @app.get("/ready", response_model=Health)
 def ready() -> Health:
     with engine.connect() as connection:
         connection.execute(text("SELECT 1"))
-    return Health(status="ready", version="0.1.0")
+    return Health(status="ready", version=__version__)
 
 
 @app.get("/api/v1/model/status")

@@ -2,11 +2,16 @@
 
 ## Milestone and measured progress
 
-Milestone 1 and the bounded v1 local-only workflow are complete. The owner
-accepted the documented v1 scope and security limitations on 2026-11-18.
-Version 1.0 publication is gated on a successful GitHub Actions run against
-its exact release candidate. Broader capabilities and a refreshed UI remain
-post-v1 development.
+**v1.0.0 is released.** The tag `v1.0.0` points at `0d7efc8` and the GitHub
+release was published on 2026-11-18 after the release candidate's API, web and
+browser CI jobs passed. The owner accepted the documented v1 scope and security
+limitations on 2026-11-18. The project is MIT-licensed (`LICENSE`) and uses
+Semantic Versioning. The backend version is defined once in
+`services/api/app/__init__.py`; `apps/web/package.json` must match it, and a
+backend test enforces that.
+
+Post-v1 work is on the `feat/ui-redesign` branch: frontend restructure,
+design system, visual model picker and screen redesign. It is unreleased.
 
 The design specification has 10 P0 IDs: NX-F01 through NX-F07 and NX-N01
 through NX-N03. All ten have verified baseline behavior, so functional P0
@@ -128,8 +133,6 @@ cross-cutting acceptance gap against actual code and test evidence.
   clean-checkout setup and opt-in browser Ollama plan test passed.
 - The local security review documents remaining limitations. There is no
   bulk task export UI or secure erasure of SQLite pages and backups yet.
-- The supplied PDF expresses an MIT licence intention, but no licence has been
-  added without an explicit owner decision.
 
 ## Checks executed
 
@@ -178,8 +181,9 @@ cross-cutting acceptance gap against actual code and test evidence.
   the report write was approved and the task completed.
 - The browser flow downloads a per-task JSON history export and checks its
   task state, journal, report execution receipt and artifact metadata.
-- `npm audit` previously reported zero vulnerabilities after updating Vitest;
-  a subsequent upstream `picomatch` advisory now fails the full audit gate.
+- `npm audit` reported zero vulnerabilities on 2026-12-08, so the temporary
+  `picomatch` GHSA-fc5q-39xc-vjpf exception was removed. The audit policy now
+  fails on any high or critical finding.
 - Browser smoke test: task creation, plan review, approval, report artifact,
   persisted history after API restart, and rejection with no artifact passed.
   Four synthetic screenshots were captured and visually inspected.
@@ -268,11 +272,9 @@ cross-cutting acceptance gap against actual code and test evidence.
   supervised child on a live connection. The owner-approved one-time public
   authorization is consumed.
 - On 2026-11-18, the owner approved a 30-day exception solely for
-  `picomatch@4.0.7` advisory GHSA-fc5q-39xc-vjpf in the current development-only
-  Vite/Vitest dependency tree. The full npm audit JSON is still inspected in CI;
-  other high/critical findings and changes to the approved dependency tree
-  remain blocking. A separate production audit is required. The exception
-  expires end of 2026-12-18 UTC, and does not patch the underlying vulnerability.
+  `picomatch@4.0.7` advisory GHSA-fc5q-39xc-vjpf in the development-only
+  Vite/Vitest tree. On 2026-12-08 `npm audit` no longer reported it, and the
+  exception was removed from `scripts/audit-dependencies.mjs`.
 
 Remote CI for the release-evidence checkpoint (`891a657`) passed API and browser
 jobs but failed the web job at the new `picomatch` dependency audit. The
@@ -309,12 +311,10 @@ must be verified again after any further changes.
 
 ## Version control
 
-The optional light appearance, refreshed screenshots, restored-read backup
-check and 13-case installed-model browser suite passed locally. The owner-
-approved narrow development-tool advisory exception was implemented at
-`75a7151`; its API, web and browser GitHub CI jobs all passed. A final
-release-candidate CI run is required after the release documentation is
-updated; v1.0.0 is not yet tagged.
+`v1.0.0` is tagged at `0d7efc8` and published. The one-shot publication
+workflow (`publish-v1.yml`, which held `contents: write`) was removed after
+use. Development continues on feature branches; nothing is pushed or tagged
+without an explicit owner decision.
 
 ## Known risks
 
@@ -327,12 +327,8 @@ have a same-user directory-swap race; SQLite deletion is not secure erasure.
 
 ## Exact next task
 
-Publish the GitHub `v1.0.0` tag and release only if the candidate's fresh
-API/web/browser CI run succeeds. After release, future work may improve UI
-visuals, theme, usability, and provider/model selection cards. Remove the
-narrow audit exception as soon as a compatible patched version is available.
-Owner approved the MIT
-licence, Semantic Versioning and the documented same-user local-only threat
-model limitation on 2026-11-18. No stable v1.0.0 release or tag has been
-created; all remaining release gates must pass before tagging. The one-time
-outbound authorization has been consumed.
+Finish and review the `feat/ui-redesign` branch: frontend restructure with
+lint and format gates, the OKLCH design system, the visual Ollama model picker
+backed by `GET /api/v1/models`, and the redesigned screens. Then run the full
+CI on the pushed branch and repeat the owner's manual Narrator, keyboard and
+mobile checks, which the material UI change requires, before merging to `main`.

@@ -6,7 +6,7 @@
 
 **AI orchestration · Python · FastAPI · React · TypeScript · Ollama**
 
-![Status](https://img.shields.io/badge/status-v1.0%20local--only-22c55e?style=flat-square) ![Focus](https://img.shields.io/badge/focus-nexus-8b5cf6?style=flat-square) ![Budget](https://img.shields.io/badge/software%20budget-R0-16a34a?style=flat-square)
+![Release](https://img.shields.io/badge/release-v1.0.0%20local--only-22c55e?style=flat-square) ![Focus](https://img.shields.io/badge/focus-nexus-8b5cf6?style=flat-square) ![Budget](https://img.shields.io/badge/software%20budget-R0-16a34a?style=flat-square)
 
 [Overview](#overview) · [Features](#implemented-capabilities) · [Run locally](#run-locally) · [Architecture](#architecture) · [Roadmap](#roadmap)
 
@@ -174,7 +174,7 @@ NEXUS/
 - [x] **Core demo:** implement the primary workflow end-to-end with deterministic fixtures
 - [x] **Reliability baseline:** input validation, recovery, bounded tools and automated tests
 - [x] **Experience baseline:** responsive dashboard, mobile navigation, keyboard path and automated WCAG checks
-- [x] **Release scope:** v1.0 local-only features tested; owner-approved residual risks and temporary development-tool advisory exception documented
+- [x] **Release scope:** v1.0.0 local-only release tagged on 2026-11-18; owner-approved residual risks documented
 - [ ] **Next iteration (post-v1):** improve visual design, colours, UX flow and discoverable model selection. Explore provider cards with installed/available models instead of requiring typed model names; do not imply unsupported providers are integrated.
 
 ## Contributing
@@ -188,8 +188,8 @@ Built by **[Christopher Doyle](https://github.com/Christopher-Doyle)** as part o
 ## Licence and release policy
 
 Licensed under the [MIT License](LICENSE), Copyright (c) 2026 Christopher Doyle.
-NEXUS uses [Semantic Versioning](https://semver.org/). The planned first stable
-release is `v1.0.0`, but **no stable version has been tagged** while manual
-release checks remain open. See the [release policy](docs/release-policy.md),
-[release checklist](docs/release-checklist.md) and [security audit](docs/security-audit.md)
-for the temporary development-tool advisory exception and local-only risks.
+NEXUS uses [Semantic Versioning](https://semver.org/). `v1.0.0`, the first stable
+local-only release, was tagged and published on 2026-11-18 after its release
+checks and CI passed. See the [v1.0.0 release notes](docs/releases/v1.0.0.md),
+[release policy](docs/release-policy.md) and [security audit](docs/security-audit.md)
+for the accepted local-only risks.
