@@ -1,0 +1,15 @@
+/* Theme roots. Part 2 replaces these with OKLCH design tokens. */
+:root {
+  font-family:
+    Inter,
+    Segoe UI,
+    Arial,
+    sans-serif;
+  color: #eaf0f7;
+  background: #101827;
+  font-synthesis: none;
+}
+html[data-theme='light'] {
+  color: #202d3d;
+  background: #f3f6fa;
+}
