@@ -15,7 +15,7 @@ from app import __version__
 from app.config import get_settings
 from app.db import engine, get_db
 from app.models import WorkerHeartbeat, utc_now
-from app.ollama import model_status
+from app.ollama import ModelCatalog, list_models, model_status
 from app.operations import router as operations_router
 from app.preferences import effective_settings
 from app.preferences import router as preferences_router
@@ -115,6 +115,12 @@ def ready() -> Health:
 def local_model_status(db: Annotated[Session, Depends(get_db)]) -> dict:
     settings = get_settings()
     return model_status(settings.ollama_endpoint, effective_settings(db).ollama_model)
+
+
+@app.get("/api/v1/models", response_model=ModelCatalog)
+def installed_models(db: Annotated[Session, Depends(get_db)]) -> ModelCatalog:
+    """Installed local Ollama models for the picker; never downloads or contacts a remote host."""
+    return list_models(get_settings().ollama_endpoint, effective_settings(db).ollama_model)
 
 
 @app.get("/api/v1/worker/status")

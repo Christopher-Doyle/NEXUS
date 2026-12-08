@@ -1,4 +1,4 @@
-# API implemented so far
+# API reference
 
 The API is local only and binds to `127.0.0.1` by default. Mutating requests
 require `X-Nexus-Intent: local`; browser requests must have a permitted local
@@ -16,6 +16,7 @@ authentication scheme.
 | POST | `/api/v1/tasks/{id}/plan` | Generate the deterministic demo plan |
 | PATCH | `/api/v1/tasks/{id}/steps` | Replace a plan with a matching version |
 | GET | `/api/v1/model/status` | Check configured local Ollama model |
+| GET | `/api/v1/models` | Installed local Ollama models and reachability, for the model picker |
 | GET/PATCH | `/api/v1/settings` | Read and update local model, planning style, timeout and retention preferences |
 | GET | `/api/v1/worker/status` | Recent worker heartbeat and active process count |
 | POST | `/api/v1/tasks/{id}/start` | Queue a reviewed plan |
@@ -110,3 +111,47 @@ retrying the write. Mismatched or redirected files cannot be accepted.
 When a report is accepted, unfinished dependent steps are queued if the task
 deadline has not expired. An expired task stays failed with its verified
 artifact available for download.
+
+## Installed models
+
+`GET /api/v1/models` reads Ollama's `GET /api/tags` from the configured
+loopback endpoint. It uses the same local-origin restriction, 3-second
+timeout (1-second connect) and `trust_env=False` as the status check. It never
+pulls, deletes or downloads a model, and it never contacts a non-local host.
+The response is always 200, so the picker can show why the list is empty:
+
+```json
+{
+  "status": "ready",
+  "reachable": true,
+  "message": "2 installed models",
+  "configured_model": "qwen3.5:9b",
+  "configured_installed": true,
+  "models": [
+    {
+      "name": "qwen3.5:9b",
+      "group": "qwen3.5",
+      "family": "qwen3",
+      "parameter_size": "9.2B",
+      "quantization": "Q4_K_M",
+      "size_bytes": 6600000000,
+      "modified_at": "2026-11-02T10:15:00+02:00",
+      "selectable": true
+    }
+  ]
+}
+```
+
+`status` values:
+
+- `ready`: models are listed.
+- `empty`: Ollama is running but has no models; install one with `ollama pull <model>`.
+- `unreachable`: nothing answered, or the endpoint is not a local HTTP origin.
+- `invalid`: Ollama answered with an error or with JSON NEXUS could not read.
+
+`group` is the tag's repository name (`qwen3.5` for `qwen3.5:9b`); the picker
+shows one card per group. `family` is the architecture Ollama reports, which can
+differ (a `deepseek-r1` tag may report `qwen2`). Missing or malformed optional
+fields are returned as `null`, never guessed. `selectable` is false for names
+that `PATCH /settings` would reject. Saving a choice still goes through
+`PATCH /settings` with `ollama_model`. The list is capped at 200 entries.
