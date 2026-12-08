@@ -1,4 +1,5 @@
 import type { TaskDraft } from '../../lib/api'
+import type { Capability } from './capabilities'
 
 export const MAX_INPUT_FILES = 5
 export const MAX_INPUT_BYTES = 65536
@@ -11,6 +12,8 @@ export type TaskFormValues = {
   workspace: string
   network: boolean
   files: File[]
+  /** Search is optional; read and write are always granted (the planner needs both). */
+  search?: boolean
 }
 
 /** Client-side mirror of the API's input rules; the server remains authoritative. */
@@ -36,9 +39,12 @@ export async function buildTaskDraft(values: TaskFormValues): Promise<TaskDraft>
       .map((value) => value.trim())
       .filter(Boolean),
     success_criteria: values.success || null,
-    capabilities: values.network
-      ? ['read_file', 'search_local_docs', 'write_report', 'fetch_url']
-      : ['read_file', 'search_local_docs', 'write_report'],
+    capabilities: [
+      'read_file',
+      ...(values.search === false ? [] : (['search_local_docs'] as Capability[])),
+      'write_report',
+      ...(values.network ? (['fetch_url'] as Capability[]) : []),
+    ],
     network_access: values.network,
     workspace_path: values.workspace || null,
     input_files,
