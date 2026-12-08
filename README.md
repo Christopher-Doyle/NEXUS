@@ -6,7 +6,7 @@
 
 **AI orchestration · Python · FastAPI · React · TypeScript · Ollama**
 
-![Release](https://img.shields.io/badge/release-v1.0.0%20local--only-22c55e?style=flat-square) ![Focus](https://img.shields.io/badge/focus-nexus-8b5cf6?style=flat-square) ![Budget](https://img.shields.io/badge/software%20budget-R0-16a34a?style=flat-square)
+![Release](https://img.shields.io/badge/release-v1.0.0%20local--only-22c55e?style=flat-square) ![Focus](https://img.shields.io/badge/focus-nexus-0891b2?style=flat-square) ![Budget](https://img.shields.io/badge/software%20budget-R0-16a34a?style=flat-square)
 
 [Overview](#overview) · [Features](#implemented-capabilities) · [Run locally](#run-locally) · [Architecture](#architecture) · [Roadmap](#roadmap)
 
@@ -27,16 +27,22 @@ NEXUS is a local personal AI operations console: users define an objective, revi
 
 ### Verified local demo
 
-The screenshots below come from a synthetic two-note workflow run in a local
-browser. An approved write produced a Markdown report; a second run was
-rejected and produced no artifact.
+The screenshots below were captured by the Playwright suite from a synthetic
+two-note workflow on an isolated local database. Approved writes produced
+Markdown reports; a rejected run produced none. Ollama was not running, so the
+model picker shows that state.
 
-![NEXUS overview](docs/screenshots/overview.png)
-![Editable plan review](docs/screenshots/plan.png)
-![Scoped report approval](docs/screenshots/approval.png)
-![Completed execution and artifact](docs/screenshots/cockpit.png)
-![Comparison of two verified reports](docs/screenshots/report-comparison.png)
-![Light appearance on mobile Settings](docs/screenshots/settings-light-mobile.png)
+| | |
+| --- | --- |
+| ![Overview with task counts, approvals and recent tasks](docs/screenshots/overview.png) | ![New task wizard, objective step](docs/screenshots/wizard-objective.png) |
+| ![Wizard capability switches with risk and approval labels](docs/screenshots/wizard-capabilities.png) | ![Wizard model step with the model picker](docs/screenshots/wizard-model.png) |
+| ![Plan review with step cards and the start bar](docs/screenshots/plan-review.png) | ![Cockpit holding for report approval](docs/screenshots/cockpit-approval.png) |
+| ![Completed run with timeline](docs/screenshots/cockpit-completed.png) | ![Tool receipts with an expanded row](docs/screenshots/cockpit-receipts.png) |
+| ![Task history table](docs/screenshots/history.png) | ![Report preview panel with verified digest](docs/screenshots/artifacts-preview.png) |
+| ![Comparison of two verified reports](docs/screenshots/report-comparison.png) | ![Settings sections](docs/screenshots/settings.png) |
+| ![Model picker when Ollama is not running](docs/screenshots/model-picker.png) | ![Light theme overview](docs/screenshots/light-overview.png) |
+| ![Overview on a 390px phone](docs/screenshots/mobile-overview.png) | ![Light theme Settings on a 390px phone](docs/screenshots/mobile-settings-light.png) |
+| ![Light theme cockpit holding for approval](docs/screenshots/light-cockpit-approval.png) | |
 
 ## Design principles
 
@@ -51,15 +57,16 @@ rejected and produced no artifact.
 
 | Capability | Current behaviour |
 | --- | --- |
-| Task composer | Goals, constraints, success criteria and bounded text attachments or approved folders |
-| Planning | Deterministic demo or optional local Ollama plan with a concise/detailed prompt setting; numbered steps can be edited before execution |
+| Task wizard | Five steps: objective (with constraints and success criteria), sources, capabilities, model and review |
+| Model picker | Cards for each installed Ollama model family plus the demo planner; variants, sizes and quantisation from `GET /api/v1/models` |
+| Planning | Deterministic demo or optional local Ollama plan with a concise/detailed prompt setting; step cards can be edited and reordered before execution |
 | Tool registry | Four allowlisted tools with typed schemas, grants, timeouts and retry policy |
 | Approval gates | Exact action approval for report writes and opt-in public HTTPS text fetches |
-| Execution cockpit | Persisted status, events, receipts, approvals, pause, resume and cancellation |
+| Execution cockpit | State and progress, a dominant approval panel, live-update status, and Timeline, Receipts, Journal and Artifacts tabs; pause, resume and confirmed cancellation |
 | History and retention | Searchable task history, cursor-paged journal export, confirmed deletion and optional age-based cleanup |
 | Recovery | Safe read retries and exact report-file reconciliation after uncertain writes |
 | Evidence | Cited Markdown reports, verified artifact preview, comparison and download |
-| Appearance | Dark default and optional browser-persisted light theme |
+| Appearance | OKLCH design system ([ADR 0003](docs/adr/0003-design-system.md)); dark default and browser-persisted light theme, both checked for WCAG 2.2 AA contrast |
 
 ## Run locally
 
@@ -149,7 +156,7 @@ See the [user guide](docs/user-guide.md), [operations and backup](docs/operation
 
 ```text
 NEXUS/
-├── apps/web/                 # React user interface and Vitest checks
+├── apps/web/                 # React interface, Vitest and Playwright checks
 ├── services/api/             # FastAPI, worker, migrations and Pytest checks
 ├── fixtures/demo/            # Synthetic local demo inputs
 ├── docs/                     # Status, architecture, security and screenshots
@@ -175,7 +182,8 @@ NEXUS/
 - [x] **Reliability baseline:** input validation, recovery, bounded tools and automated tests
 - [x] **Experience baseline:** responsive dashboard, mobile navigation, keyboard path and automated WCAG checks
 - [x] **Release scope:** v1.0.0 local-only release tagged on 2026-11-18; owner-approved residual risks documented
-- [ ] **Next iteration (post-v1):** improve visual design, colours, UX flow and discoverable model selection. Explore provider cards with installed/available models instead of requiring typed model names; do not imply unsupported providers are integrated.
+- [x] **Interface redesign (unreleased, `feat/ui-redesign`):** design system, five-step task wizard, redesigned plan review and cockpit, and a visual picker for installed Ollama models. Awaiting CI and the owner's manual assistive-technology checks.
+- [ ] **Next iteration:** durable background planning (ADR 0002) and a manual Narrator and phone pass on the redesigned screens.
 
 ## Contributing
 

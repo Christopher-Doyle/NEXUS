@@ -291,6 +291,38 @@ planner was constrained to the task's actual selected filenames. The first
 full run exposed a hallucinated read path; that validation was added and the
 next full run passed.
 
+## UI redesign checks — 2026-12-09 (`feat/ui-redesign`, local only)
+
+Run on Windows 11 in this checkout; nothing was pushed, so CI has not run on
+this branch. Browser tests used Google Chrome with
+`NEXUS_E2E_TIMEOUT_SCALE=3` because tool child processes start slowly on
+this host.
+
+- `npm run lint`, `npm run format:check`, `npm run build`: passed.
+- `npm test` (Vitest): 27 tests passed in 7 files, including table sorting,
+  model catalog grouping, model emblems, activity bucketing and UTC timestamp
+  parsing.
+- `node scripts/run-e2e.mjs` with screenshot capture: 28 passed, 1 skipped
+  (the opt-in Ollama test; Ollama is not installed here). The suite covers
+  the component harness (carousel keyboard, selection and edge buttons, tabs,
+  accordion, data table sorting, dialog focus), the five-step wizard, the
+  model picker without Ollama, approve and reject runs, report comparison,
+  mobile Settings, and axe WCAG 2.2 A/AA checks on every screen in both
+  themes with a 390px overflow check.
+- `ruff check app tests`, `scripts/export_openapi.py --check`: passed.
+- `pytest -q`: 115 passed, 4 skipped (POSIX and symlink tests on Windows),
+  1 dependency deprecation warning.
+- `npm audit` and `npm audit --omit=dev`: 0 vulnerabilities.
+  `scripts/audit-dependencies.mjs`: pass.
+
+The earlier mobile Settings failure was one browser stall during a full run.
+It recorded no frames after the menu opened. It did not recur in two later
+full runs or in isolated probes in Chromium and Chrome. If it returns in CI,
+the trace is the place to start.
+
+Manual Narrator, keyboard and physical-device checks have not been repeated
+for the redesign.
+
 ## Manual owner verification — 2026-11-18
 
 The owner ran NEXUS locally, successfully created and executed tasks with

@@ -4,7 +4,48 @@ This file tracks development checkpoints and versioned releases.
 
 ## Unreleased
 
+### Added
+
+- `GET /api/v1/models` lists models installed in the local Ollama with their
+  size, quantisation and family, and reports when Ollama is not running, has no
+  models or returns an unreadable response. The endpoint is read-only, uses the
+  existing loopback-only Ollama endpoint and never downloads a model.
+- "Choose your model" picker in Settings and the new-task wizard: one card per
+  installed model family plus the deterministic demo planner, with original
+  generated emblems, scroll-snap carousel with keyboard, button, swipe and dot
+  navigation, a variant list and a details panel. Nobody types a model name.
+- Five-step new-task wizard (Objective, Sources, Capabilities, Model, Review &
+  create) with per-step validation and an Advanced section for constraints and
+  success criteria.
+- Shared interface components: collapsible icon sidebar, breadcrumbs, system
+  status lights, page header, cards, badges, status chips, tabs, accordion,
+  sortable data table with foldable rows, stepper, confirmation dialog, toasts,
+  skeletons, empty states and copyable truncated hashes.
+- Component tests in a real browser for the carousel, tabs, accordion, data
+  table and confirmation dialog, and Vitest unit tests for emblems, model
+  grouping, activity counts, table sorting and formatting.
+- ESLint (with React Hooks and jsx-a11y rules) and Prettier, run in CI.
+
 ### Changed
+
+- New visual design (ADR 0003): OKLCH tokens, a cyan accent replacing purple,
+  six equal-lightness status colours, IBM Plex Sans and JetBrains Mono bundled
+  locally, 4px spacing, concentric radii, reduced-motion support, and dark and
+  light themes checked for WCAG 2.2 AA contrast.
+- Overview shows task counts, approvals waiting, reports and worker state, a
+  "Needs your attention" list and a 14-day activity chart only when real data
+  exists.
+- Plan review uses step cards with tool, risk, approval and dependency labels,
+  foldable arguments and a sticky Start execution bar.
+- The cockpit leads with state, progress and live-update status; the approval
+  panel names the exact action, step, file or URL and scope hash; the record
+  moved into Timeline, Receipts, Journal and Artifacts tabs.
+- History and Artifacts use sortable tables. Task deletion, task cancellation
+  and enabling retention confirm in a dialog instead of the browser prompt.
+  Report previews open in a side panel.
+- Frontend source is organised into app, pages, components, features and lib.
+- The model status light in the top bar links to model settings.
+- Screenshots in `docs/screenshots` were replaced.
 
 - Backend version is defined once in `app/__init__.py` (read by Hatch and
   reported by `/health`, `/ready` and OpenAPI); the web package is 1.0.0 and a
@@ -19,6 +60,12 @@ This file tracks development checkpoints and versioned releases.
   high or critical finding. The script also runs on Windows.
 - The one-shot `Publish NEXUS v1.0.0` workflow and its `contents: write`
   permission, now that the release is published.
+
+### Fixed
+
+- Approval expiry times showed hours off in time zones east or west of UTC.
+  SQLite returns that column without an offset, and the browser read it as
+  local time. The web app now reads any API timestamp without an offset as UTC.
 
 ## 1.0.0 — 2026-11-18
 
