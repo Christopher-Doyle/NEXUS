@@ -92,6 +92,35 @@ export type ExecutionReceipt = {
   result: Record<string, unknown> | null
 }
 
+export type InstalledModel = {
+  name: string
+  group: string
+  family: string | null
+  parameter_size: string | null
+  quantization: string | null
+  size_bytes: number | null
+  modified_at: string | null
+  selectable: boolean
+}
+export type ModelCatalog = {
+  status: 'ready' | 'empty' | 'unreachable' | 'invalid'
+  reachable: boolean
+  message: string
+  configured_model: string
+  configured_installed: boolean
+  models: InstalledModel[]
+}
+export type SettingsChanges = Partial<
+  Pick<
+    LocalSettings,
+    | 'ollama_model'
+    | 'planning_style'
+    | 'ollama_timeout_seconds'
+    | 'task_timeout_seconds'
+    | 'retention_days'
+  >
+>
+
 async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   const response = await fetch(`/api/v1${path}`, {
     method,
@@ -121,8 +150,9 @@ async function request<T>(path: string, method = 'GET', body?: unknown): Promise
 }
 
 export const api = {
-  listTasks: (filters?: { q?: string; state?: string; offset?: number }) => {
+  listTasks: (filters?: { q?: string; state?: string; offset?: number; limit?: number }) => {
     const params = new URLSearchParams()
+    if (filters?.limit) params.set('limit', String(filters.limit))
     if (filters?.q) params.set('q', filters.q)
     if (filters?.state) params.set('state', filters.state)
     if (filters?.offset) params.set('offset', String(filters.offset))
@@ -135,21 +165,14 @@ export const api = {
     request<Task>(`/tasks/${id}/plan`, 'POST', { mode }),
   modelStatus: () =>
     request<{ available: boolean; model: string; message: string }>('/model/status'),
+  models: () => request<ModelCatalog>('/models'),
   workerStatus: () =>
     request<{ active: boolean; active_count: number; last_seen_at: string | null }>(
       '/worker/status',
     ),
   settings: () => request<LocalSettings>('/settings'),
-  updateSettings: (
-    changes: Pick<
-      LocalSettings,
-      | 'ollama_model'
-      | 'planning_style'
-      | 'ollama_timeout_seconds'
-      | 'task_timeout_seconds'
-      | 'retention_days'
-    >,
-  ) => request<LocalSettings>('/settings', 'PATCH', changes),
+  updateSettings: (changes: SettingsChanges) =>
+    request<LocalSettings>('/settings', 'PATCH', changes),
   editPlan: (task: Task, steps: Step[]) =>
     request<Task>(`/tasks/${task.id}/steps`, 'PATCH', {
       plan_version: task.plan_version,
