@@ -10,8 +10,9 @@ Semantic Versioning. The backend version is defined once in
 `services/api/app/__init__.py`; `apps/web/package.json` must match it, and a
 backend test enforces that.
 
-Post-v1 work is on the `feat/ui-redesign` branch: frontend restructure,
-design system, visual model picker and screen redesign. It is unreleased.
+Post-v1 work (frontend restructure, design system, visual model picker and
+screen redesign) was fast-forwarded from `feat/ui-redesign` into `main` at
+`46438fa` on 2026-12-09. It is unreleased: no tag or GitHub release yet.
 
 The design specification has 10 P0 IDs: NX-F01 through NX-F07 and NX-N01
 through NX-N03. All ten have verified baseline behavior, so functional P0
@@ -291,10 +292,11 @@ planner was constrained to the task's actual selected filenames. The first
 full run exposed a hallucinated read path; that validation was added and the
 next full run passed.
 
-## UI redesign checks — 2026-12-09 (`feat/ui-redesign`, local only)
+## UI redesign checks — 2026-12-09
 
-Run on Windows 11 in this checkout; nothing was pushed, so CI has not run on
-this branch. Browser tests used Google Chrome with
+GitHub Actions CI run 71 on `main` at `46438fa` passed all three jobs: `api`,
+`web` and `e2e`. The local checks below ran on Windows 11 before the push.
+Browser tests used Google Chrome with
 `NEXUS_E2E_TIMEOUT_SCALE=3` because tool child processes start slowly on
 this host.
 
@@ -345,8 +347,9 @@ must be verified again after any further changes.
 
 `v1.0.0` is tagged at `0d7efc8` and published. The one-shot publication
 workflow (`publish-v1.yml`, which held `contents: write`) was removed after
-use. Development continues on feature branches; nothing is pushed or tagged
-without an explicit owner decision.
+use. The UI redesign was pushed to `main` at `46438fa` with the owner's
+approval. Development continues on feature branches; nothing is pushed or
+tagged without an explicit owner decision.
 
 ## Known risks
 
@@ -359,8 +362,6 @@ have a same-user directory-swap race; SQLite deletion is not secure erasure.
 
 ## Exact next task
 
-Finish and review the `feat/ui-redesign` branch: frontend restructure with
-lint and format gates, the OKLCH design system, the visual Ollama model picker
-backed by `GET /api/v1/models`, and the redesigned screens. Then run the full
-CI on the pushed branch and repeat the owner's manual Narrator, keyboard and
-mobile checks, which the material UI change requires, before merging to `main`.
+Repeat the owner's manual Narrator, keyboard and mobile checks on the
+redesigned interface now on `main`; the material UI change requires them.
+Then decide whether to release it as a new minor version.
